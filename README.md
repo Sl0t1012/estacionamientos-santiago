@@ -86,6 +86,16 @@ cp .env.example .env
 
 ---
 
+## Desarrollo y contribuciones
+
+El proyecto usa un Git Flow simplificado: `main` contiene versiones estables, `develop` integra cambios y cada tarea se trabaja en una rama propia y se propone mediante Pull Request. La CI valida cada PR. Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para crear ramas, revisar cambios y publicar versiones con tags.
+
+## Dashboard para usuarios
+
+El dashboard estático de `index.html` permite explorar las tarifas de ejemplo por comuna, día y tipo de estacionamiento. Para previsualizarlo localmente, desde la raíz del proyecto ejecuta `python -m http.server 8000` y abre `http://localhost:8000`.
+
+El sitio se publica en GitHub Pages al integrar cambios en `main`. Habilita Pages en **Settings → Pages → Build and deployment → GitHub Actions**. La URL esperada es `https://sl0t1012.github.io/estacionamientos-santiago/`. Los datos son sintéticos y demostrativos; no representan precios actuales ni cotizaciones reales.
+
 ## Cómo ejecutar
 
 **1. Generar datos de ejemplo (sin necesidad de scraping real):**

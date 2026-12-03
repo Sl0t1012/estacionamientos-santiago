@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Explora tarifas de estacionamientos de ejemplo por comuna, horario y tipo en Santiago de Chile."
+    >
+    <meta name="theme-color" content="#f4f6f3">
+    <title>Estacionamientos en Santiago | Explora tarifas</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Estacionamientos Santiago, inicio">
+        <span class="brand-mark" aria-hidden="true">ES</span>
+        <span class="brand-name">Estacionamientos <strong>Santiago</strong></span>
+      </a>
+      <a
+        class="source-link"
+        href="https://github.com/Sl0t1012/estacionamientos-santiago"
+        target="_blank"
+        rel="noreferrer"
+      >
+        Sobre el proyecto <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+
+    <main class="page-shell" id="contenido">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Datos abiertos para decidir mejor</p>
+          <h1 id="page-title">Encuentra una tarifa que te acomode.</h1>
+          <p class="hero-description">
+            Compara precios por hora entre comunas de Santiago y explora cómo cambian según el horario y el tipo de estacionamiento.
+          </p>
+          <div class="hero-tags" aria-label="Características">
+            <span>7 comunas</span>
+            <span>Comparación por hora</span>
+            <span>Sin registro</span>
+          </div>
+        </div>
+        <aside class="sample-note" aria-label="Aviso sobre los datos">
+          <span class="sample-icon" aria-hidden="true">i</span>
+          <div>
+            <strong>Datos demostrativos</strong>
+            <p>Las tarifas son sintéticas y sirven para explorar el dashboard. No son precios reales ni están actualizadas en tiempo real.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="filters-panel" aria-labelledby="filters-title">
+        <div class="section-heading filter-heading">
+          <div>
+            <p class="section-kicker">Personaliza la vista</p>
+            <h2 id="filters-title">¿Qué quieres comparar?</h2>
+          </div>
+          <button class="reset-button" id="reset-filters" type="button">Restablecer</button>
+        </div>
+        <div class="filter-grid">
+          <label class="filter-field" for="filter-comuna">
+            <span>Comuna</span>
+            <select id="filter-comuna">
+              <option value="">Todas las comunas</option>
+            </select>
+          </label>
+          <label class="filter-field" for="filter-day">
+            <span>Tipo de día</span>
+            <select id="filter-day">
+              <option value="">Todos los días</option>
+            </select>
+          </label>
+          <label class="filter-field" for="filter-type">
+            <span>Estacionamiento</span>
+            <select id="filter-type">
+              <option value="">Todos los tipos</option>
+            </select>
+          </label>
+        </div>
+        <p class="data-status" id="data-status" role="status" aria-live="polite">Cargando tarifas…</p>
+      </section>
+
+      <section class="metrics-grid" aria-label="Resumen de tarifas">
+        <article class="metric-card metric-primary">
+          <div class="metric-label"><span class="metric-icon" aria-hidden="true">$</span> Precio promedio</div>
+          <p class="metric-value" id="metric-average">—</p>
+          <p class="metric-caption">por hora en la selección</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label"><span class="metric-icon icon-coral" aria-hidden="true">↑</span> Tarifa promedio más alta</div>
+          <p class="metric-value metric-commune" id="metric-highest">—</p>
+          <p class="metric-caption" id="metric-highest-caption">por comuna</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label"><span class="metric-icon icon-blue" aria-hidden="true">S</span> Seguridad promedio</div>
+          <p class="metric-value" id="metric-safety">—</p>
+          <p class="metric-caption">índice referencial de 0 a 10</p>
+        </article>
+      </section>
+
+      <section class="charts-grid" aria-label="Análisis de tarifas">
+        <article class="chart-card trend-card">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Evolución diaria</p>
+              <h2>¿A qué hora cuesta menos?</h2>
+            </div>
+            <span class="chart-unit">CLP / hora</span>
+          </div>
+          <div class="chart-wrap">
+            <svg id="hourly-chart" class="hourly-chart" role="img" aria-label="Precio promedio por hora"></svg>
+          </div>
+          <p class="chart-footnote">Promedio de las tarifas para los filtros seleccionados.</p>
+        </article>
+
+        <article class="chart-card ranking-card">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Comparativa comunal</p>
+              <h2>Precio por comuna</h2>
+            </div>
+            <span class="chart-unit">Promedio</span>
+          </div>
+          <ol class="ranking-list" id="commune-ranking" aria-label="Comunas ordenadas por precio promedio"></ol>
+          <p class="chart-footnote">Ordenado desde la tarifa promedio más alta.</p>
+        </article>
+      </section>
+
+      <section class="insight-strip" aria-label="Información del conjunto de datos">
+        <span class="insight-mark" aria-hidden="true">↗</span>
+        <p>
+          El conjunto incluye tarifas de referencia entre las 07:00 y las 22:00.
+          <a href="https://github.com/Sl0t1012/estacionamientos-santiago/blob/main/data/processed/precios_por_hora.csv">Revisar el archivo de datos</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Estacionamientos Santiago <span aria-hidden="true">·</span> Proyecto de análisis de datos</p>
+      <p>Los resultados son referenciales y no reemplazan la información del operador.</p>
+    </footer>
+  </body>
+</html>
